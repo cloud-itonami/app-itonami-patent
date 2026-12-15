@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-patent-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiPatent",
+  "ontologySha256": "f2d93f335244bc9a79bfc1d8cb7d351d57db0cc31a992acf5b587e0f74e7bf81",
+  "ontologyMetadataSha256": "33c29a852dd28e62b04c8e164802650f355faa9448d541e650c34bec2ceb6d98",
+  "sdkTreeSha256": "8d0e523ddc2f2b0d0563476cdc4dc1497545acb35c866725a14ab4ced4743815",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c751c2aed8856b987301777275794485f032c50900ab0da9cc3fd90b9c4c75d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7f20a7c01c298726e2e2d4c6d82f10d7f9588606ece7842f0285b1fbe153fa52"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9e3735312688a2883e488b817941090ed9d3ffa7c89ec644bb4ab086a898c25f"
+    },
+    {
+      "path": "sdk/ontology/actions/assignClassification.ts",
+      "sha256": "0e9ca216812788ffd4cbc32055e4617aa4c2bafe7acb541b2dbef5c3da51c3db"
+    },
+    {
+      "path": "sdk/ontology/actions/flagExpiryCandidate.ts",
+      "sha256": "f99641f2fde01b0fce5cf9b905deaa589d38a46e405eca2414241562174a7a3a"
+    },
+    {
+      "path": "sdk/ontology/actions/generateExpiryCandidate.ts",
+      "sha256": "4d4bb69959f13d61a3499f5a5fd7654cff09cade7fd8e5b1139aab268cf4c5a7"
+    },
+    {
+      "path": "sdk/ontology/actions/linkApplicantToApplication.ts",
+      "sha256": "5854d8ddbd62b0ca838f6b998ad667d6ab99d6a30ab485dad783ece42aab46e1"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCitation.ts",
+      "sha256": "869dcb8ed8cc51f96415e2a370037c419f1648d70e679eac6e0313adfa60eb50"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPatentApplication.ts",
+      "sha256": "ff48465224871e8db3f2772f33d878aff2307ee79c80453d4efb7a7008489748"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "52295bc95f3660b6e0eb28b241bef706f06aab5c3ec2cb62f1cb5f5993c3f9ad"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a6c4eb72e7b3f44056264ee85935127f401a6253aa9d920c525d327e226dd88e"
+    },
+    {
+      "path": "sdk/ontology/objects/Applicant.ts",
+      "sha256": "40afeb21ec1ccaba1e6ce2f48a265410f337564322e1fe8c0d6c587820db163d"
+    },
+    {
+      "path": "sdk/ontology/objects/CitationRecord.ts",
+      "sha256": "c40535399488f72996bad6f44d94ea1458b3d4e701730978a4b3f94e998320db"
+    },
+    {
+      "path": "sdk/ontology/objects/Classification.ts",
+      "sha256": "47e38a360c497a35ea7ca95d899f16307c05a4d397b15e6c170498e6c7efc5c5"
+    },
+    {
+      "path": "sdk/ontology/objects/ExpiryCandidate.ts",
+      "sha256": "ae4e0093d866873c086a4c0d98aa20e44b3a45eff47dcbeb79642c92471008a3"
+    },
+    {
+      "path": "sdk/ontology/objects/Inventor.ts",
+      "sha256": "f09a27eae71186595628910c99f02c2678601a3947d40b78c461ee7d7cd85045"
+    },
+    {
+      "path": "sdk/ontology/objects/PatentApplication.ts",
+      "sha256": "7f71fa9e8d600eb3250ad0250b8df3a28168be6e74baca1e30682dd296331235"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
