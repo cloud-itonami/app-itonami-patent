@@ -17,28 +17,31 @@ import type {
 
 export namespace Applicant {
   export type PropertyKeys =
-    | 'applicantType'
+    | 'canonicalTargetId'
     | 'countryCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entityType'
     | 'executionMode'
     | 'governanceStatus'
     | 'name'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applications: $SingleLinkAccessor<PatentApplication>;
+    readonly filedApplications: PatentApplication.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +69,12 @@ export namespace Applicant {
     /**
      *   property status: active
      *
+     *   display name: 'EntityType'
+     */
+    readonly entityType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,6 +90,18 @@ export namespace Applicant {
      *   display name: 'Name'
      */
     readonly name: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface Applicant extends $ObjectTypeDefinition {
     strictProps: Applicant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Applicant';
-    description: 'An entity or individual that filed or is associated with a patent application.';
+    description: 'An entity (individual or organization) that has filed or is associated with one or more patent applications.';
     displayName: 'Applicant';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface Applicant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<PatentApplication, false>;
+      filedApplications: $ObjectMetadata.Link<PatentApplication, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,9 +168,9 @@ export interface Applicant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantType'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,6 +198,12 @@ export interface Applicant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityType'
+       */
+      entityType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,6 +219,18 @@ export interface Applicant extends $ObjectTypeDefinition {
        *   display name: 'Name'
        */
       name: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

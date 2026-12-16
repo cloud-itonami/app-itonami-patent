@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assignClassification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    classificationCode: {
-      displayName: 'ClassificationCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    classificationSystem: {
-      displayName: 'ClassificationSystem';
+    code: {
+      displayName: 'Code';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,11 +53,23 @@ export namespace assignClassification {
       nullable: false;
       type: 'string';
     };
-    isMainClassification: {
-      displayName: 'IsMainClassification';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheme: {
+      displayName: 'Scheme';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,15 +83,21 @@ export namespace assignClassification {
       nullable: false;
       type: 'string';
     };
+    version: {
+      displayName: 'Version';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Attach an IPC or CPC classification code to a patent application.
+   * Assign an IPC or CPC classification code to a patent application.
    */
   export interface Params {
-    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly classificationSystem: ActionParam.PrimitiveType<'string'>;
+    readonly code: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,17 +109,23 @@ export namespace assignClassification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMainClassification: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheme: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly version: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Attach an IPC or CPC classification code to a patent application.
+     * Assign an IPC or CPC classification code to a patent application.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignClassification.Params,
@@ -116,27 +140,30 @@ export namespace assignClassification {
 }
 
 /**
- * Attach an IPC or CPC classification code to a patent application.
+ * Assign an IPC or CPC classification code to a patent application.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} classificationCode
- * @param {ActionParam.PrimitiveType<"string">} classificationSystem
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} code
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMainClassification
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scheme
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} version
  */
 export interface assignClassification extends ActionDefinition<assignClassification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignClassification';
-    description: 'Attach an IPC or CPC classification code to a patent application.';
+    description: 'Assign an IPC or CPC classification code to a patent application.';
     displayName: 'Assign Classification';
     modifiedEntities: {
       Classification: {

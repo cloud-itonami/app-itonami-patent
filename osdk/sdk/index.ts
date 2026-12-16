@@ -16,7 +16,9 @@ export {
   CitationRecord,
   Classification,
   ExpiryCandidate,
+  RepositoryAnchor,
   Inventor,
+  SekaiShushuDomain,
   PatentApplication,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

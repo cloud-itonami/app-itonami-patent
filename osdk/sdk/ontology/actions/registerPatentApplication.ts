@@ -17,6 +17,12 @@ export namespace registerPatentApplication {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,20 +65,32 @@ export namespace registerPatentApplication {
       nullable: false;
       type: 'string';
     };
-    publicationDate: {
-      displayName: 'PublicationDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    registrationDate: {
-      displayName: 'RegistrationDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     sourceOffice: {
       displayName: 'SourceOffice';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    title: {
+      displayName: 'Title';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +110,12 @@ export namespace registerPatentApplication {
   };
 
   /**
-   * Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.
+   * Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.
    */
   export interface Params {
     readonly appNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +131,15 @@ export namespace registerPatentApplication {
 
     readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourceOffice: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceOffice?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPatentApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.
+     * Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPatentApplication.Params,
@@ -140,13 +164,14 @@ export namespace registerPatentApplication {
 }
 
 /**
- * Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.
+ * Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} appNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -154,16 +179,18 @@ export namespace registerPatentApplication {
  * @param {ActionParam.PrimitiveType<"timestamp">} [filedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} jurisdiction
- * @param {ActionParam.PrimitiveType<"timestamp">} [publicationDate]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
- * @param {ActionParam.PrimitiveType<"string">} sourceOffice
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceOffice]
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPatentApplication extends ActionDefinition<registerPatentApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPatentApplication';
-    description: 'Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.';
+    description: 'Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.';
     displayName: 'Register Patent Application';
     modifiedEntities: {
       PatentApplication: {

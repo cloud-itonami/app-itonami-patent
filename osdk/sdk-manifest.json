@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-patent-v1",
   "ontologyApiName": "cloudItonamiAppItonamiPatent",
-  "ontologySha256": "f2d93f335244bc9a79bfc1d8cb7d351d57db0cc31a992acf5b587e0f74e7bf81",
-  "ontologyMetadataSha256": "33c29a852dd28e62b04c8e164802650f355faa9448d541e650c34bec2ceb6d98",
-  "sdkTreeSha256": "8d0e523ddc2f2b0d0563476cdc4dc1497545acb35c866725a14ab4ced4743815",
-  "fileCount": 20,
+  "ontologySha256": "b066a678a3ed244e891c078a2d1763d32eaf32cb194a6928344d8b5f849ec723",
+  "ontologyMetadataSha256": "6a307b0a9a635c0fbb8785b8d3b479ff3b941181e19cbe2c9227dddcb522b10b",
+  "sdkTreeSha256": "d7e1c0229fe27f9d0f62975070fbe1c5c60a94dbdd685658252aa26010d2b0af",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "7c751c2aed8856b987301777275794485f032c50900ab0da9cc3fd90b9c4c75d"
+      "sha256": "224f117998f44a284592c0fc7cdcc1aa21ec8007c56fb646c6a2d042bb77bd8c"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "7f20a7c01c298726e2e2d4c6d82f10d7f9588606ece7842f0285b1fbe153fa52"
+      "sha256": "82c32ea1c18e45055932796274f635416c271bd6c3e366bed4524b93890066ac"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/assignClassification.ts",
-      "sha256": "0e9ca216812788ffd4cbc32055e4617aa4c2bafe7acb541b2dbef5c3da51c3db"
+      "sha256": "5972d75fd7ca186fe40196ed7a3a08f7b29e50356e6d7d647ce1802384670af7"
     },
     {
       "path": "sdk/ontology/actions/flagExpiryCandidate.ts",
-      "sha256": "f99641f2fde01b0fce5cf9b905deaa589d38a46e405eca2414241562174a7a3a"
+      "sha256": "048f7e392b11649bbf7834e1c20eb3b732623ee389c658d410fee93f80aeea5f"
     },
     {
       "path": "sdk/ontology/actions/generateExpiryCandidate.ts",
-      "sha256": "4d4bb69959f13d61a3499f5a5fd7654cff09cade7fd8e5b1139aab268cf4c5a7"
+      "sha256": "ecde2e5976681b1ba33b8401df14d2e8b3900130d7782c50791a440b18c81c29"
     },
     {
       "path": "sdk/ontology/actions/linkApplicantToApplication.ts",
-      "sha256": "5854d8ddbd62b0ca838f6b998ad667d6ab99d6a30ab485dad783ece42aab46e1"
+      "sha256": "4e5841a374c27eb871a81d8b1623cf3f4d30276fd202d71960c1b5fb71153873"
     },
     {
       "path": "sdk/ontology/actions/recordCitation.ts",
-      "sha256": "869dcb8ed8cc51f96415e2a370037c419f1648d70e679eac6e0313adfa60eb50"
+      "sha256": "01326f8b1235b3fbb5f4498a2ece6f203833ff1e37cf4e6627cbd23f3618e3a3"
     },
     {
       "path": "sdk/ontology/actions/registerPatentApplication.ts",
-      "sha256": "ff48465224871e8db3f2772f33d878aff2307ee79c80453d4efb7a7008489748"
+      "sha256": "25f1ba29bd5f44bcf97e7ce84e551de4a4f7c7525268c8c9df7688d1d957a24a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "52295bc95f3660b6e0eb28b241bef706f06aab5c3ec2cb62f1cb5f5993c3f9ad"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a6c4eb72e7b3f44056264ee85935127f401a6253aa9d920c525d327e226dd88e"
+      "sha256": "a9d73d9ea5a092ee70dbb985cae51881b5f0a1ae588dcf80804977a76fe7d2be"
     },
     {
       "path": "sdk/ontology/objects/Applicant.ts",
-      "sha256": "40afeb21ec1ccaba1e6ce2f48a265410f337564322e1fe8c0d6c587820db163d"
+      "sha256": "18f8195e5c3e52607f88d81482a9d6d5290b3ca4063578b2956c30fa02f34ed6"
     },
     {
       "path": "sdk/ontology/objects/CitationRecord.ts",
-      "sha256": "c40535399488f72996bad6f44d94ea1458b3d4e701730978a4b3f94e998320db"
+      "sha256": "eae3ebf18b65ac8e29678f2bb0d025ba3753220841b0e933dee9424ee41f6ebf"
     },
     {
       "path": "sdk/ontology/objects/Classification.ts",
-      "sha256": "47e38a360c497a35ea7ca95d899f16307c05a4d397b15e6c170498e6c7efc5c5"
+      "sha256": "845de46be5813a34b2ca4387d9909d0b2d7da0eae22e25f7218f96682603c950"
     },
     {
       "path": "sdk/ontology/objects/ExpiryCandidate.ts",
-      "sha256": "ae4e0093d866873c086a4c0d98aa20e44b3a45eff47dcbeb79642c92471008a3"
+      "sha256": "9ad251b0d671d4d4058158d61856587f9327ddfb420c9b82ff53070672ada9d2"
     },
     {
       "path": "sdk/ontology/objects/Inventor.ts",
-      "sha256": "f09a27eae71186595628910c99f02c2678601a3947d40b78c461ee7d7cd85045"
+      "sha256": "875d1c387626f6d0e0506cb6eddef79b61ccc17cf745264af9674286f20229ef"
     },
     {
       "path": "sdk/ontology/objects/PatentApplication.ts",
-      "sha256": "7f71fa9e8d600eb3250ad0250b8df3a28168be6e74baca1e30682dd296331235"
+      "sha256": "482e2681bae2f40bfc73a5745fde67722474f99e72639fa47f7ff201e4aebf46"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "fba9996accf8247dd891b643e590d2748ff30b036d190899ba7adfbf61e2b413"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "8c1a347f32c3ac41e471182b5906023f86b96c4a09813a363bdebd7533a86adf"
     },
     {
       "path": "sdk/ontology/queries.ts",

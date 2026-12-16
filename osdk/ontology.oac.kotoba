@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.patentpublicrecords.ontology
+(ontology cloud.itonami.patentrecords.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-patent")
-  (:iri-base "https://itonami.cloud/ns/patent-public-records#")
+  (:iri-base "https://itonami.cloud/ns/patent-records#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :patent-public-records/PatentApplication
+  (class :patent-records/PatentApplication
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/jurisdiction :patent-public-records/appNumber :patent-public-records/sourceOffice :patent-public-records/filedAt :patent-public-records/publicationDate :patent-public-records/registrationDate])
-    (:invariant "A patent application must have a filedAt timestamp before any publicationDate or registrationDate can be set.")
-    (:meaning "Governs the state transitions of a patent application from filing through publication to registration or abandonment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/jurisdiction :patent-records/appNumber :patent-records/title :patent-records/filedAt :patent-records/publishedAt :patent-records/sourceOffice])
+    (:invariant "The composite key {jurisdiction}-{appNumber} must be unique across all PatentApplication instances.")
+    (:meaning "Core governed artifact representing a single patent application keyed by jurisdiction and application number."))
 
-  (class :patent-public-records/Applicant
+  (class :patent-records/Applicant
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/name :patent-public-records/applicantType :patent-public-records/countryCode])
-    (:invariant "A CitationRecord's citedAppNumber must not equal the entityId of the citing PatentApplication.")
-    (:meaning "Ensures that citation records reference valid jurisdiction-appNumber pairs and do not create self-referencing loops."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/name :patent-records/entityType :patent-records/countryCode])
+    (:invariant "An applicant must have at least one patent application linked before the entity is considered active.")
+    (:meaning "Entity that files or is associated with patent applications."))
 
-  (class :patent-public-records/Inventor
+  (class :patent-records/Inventor
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/givenName :patent-public-records/familyName :patent-public-records/countryCode])
-    (:invariant "An ExpiryCandidate can only be created from a PatentApplication where isPharmaceutical is true.")
-    (:meaning "Enforces that expiry candidates are only generated for pharmaceutical patents and require downstream review before any legal assertion."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/givenName :patent-records/familyName :patent-records/countryCode])
+    (:invariant "An inventor must have a non-empty givenName and familyName.")
+    (:meaning "Individual credited as inventor on patent applications."))
 
-  (class :patent-public-records/Classification
+  (class :patent-records/Classification
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/classificationCode :patent-public-records/classificationSystem :patent-public-records/isMainClassification])
-    (:invariant "No two Classification records linked to the same PatentApplication may share the same classificationSystem and classificationCode.")
-    (:meaning "Prevents duplicate classification assignments for the same application under the same classification system."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/scheme :patent-records/code :patent-records/version])
+    (:invariant "The classification scheme must be one of IPC or CPC, and the code must match the scheme's format.")
+    (:meaning "IPC or CPC classification code assigned to a patent application."))
 
-  (class :patent-public-records/CitationRecord
+  (class :patent-records/CitationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/citedAppNumber :patent-public-records/citedJurisdiction :patent-public-records/citationDate :patent-public-records/citationType])
-    (:invariant "Applicant records with matching name and countryCode must resolve to the same entityId.")
-    (:meaning "Ensures that applicant records are not duplicated across applications with identical name and country code."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/citingAppNumber :patent-records/citedAppNumber :patent-records/citationType :patent-records/recordedAt])
+    (:invariant "The citingAppNumber and citedAppNumber must differ; self-citation is not permitted.")
+    (:meaning "Directed citation link between two patent applications."))
 
-  (class :patent-public-records/ExpiryCandidate
+  (class :patent-records/ExpiryCandidate
     (:extends [:kotoba/Resource])
-    (:implements [:patent-public-records/DomainGovernedArtifact])
-    (:primary-key :patent-public-records/entityId)
-    (:required [:patent-public-records/entityId :patent-public-records/estimatedExpiryDate :patent-public-records/reviewStatus :patent-public-records/isFlagged])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A candidate record identifying pharmaceutical patents approaching or past their term, generated for downstream regulatory review."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :patent-records/entityId)
+    (:required [:patent-records/entityId :patent-records/appNumber :patent-records/estimatedExpiryDate :patent-records/reviewStatus :patent-records/isPharmaceutical])
+    (:invariant "The estimatedExpiryDate must be derived from filedAt + 20 years and must not assert legal freedom to operate.")
+    (:meaning "Review candidate generated by the worker pipeline for potential patent expiry."))
 
-  (relation :patent-public-records/applicationHasApplicant
-    (:from :patent-public-records/PatentApplication)
-    (:to :patent-public-records/Applicant)
-    (:foreign-key :patent-public-records/entityId))
+  (relation :patent-records/applicantFiledApplication
+    (:from :patent-records/Applicant)
+    (:to :patent-records/PatentApplication)
+    (:foreign-key :patent-records/entityId))
 
-  (relation :patent-public-records/applicationHasInventor
-    (:from :patent-public-records/PatentApplication)
-    (:to :patent-public-records/Inventor)
-    (:foreign-key :patent-public-records/entityId))
+  (relation :patent-records/inventorOnApplication
+    (:from :patent-records/Inventor)
+    (:to :patent-records/PatentApplication)
+    (:foreign-key :patent-records/entityId))
 
-  (relation :patent-public-records/applicationHasClassification
-    (:from :patent-public-records/PatentApplication)
-    (:to :patent-public-records/Classification)
-    (:foreign-key :patent-public-records/entityId))
+  (relation :patent-records/applicationHasClassification
+    (:from :patent-records/PatentApplication)
+    (:to :patent-records/Classification)
+    (:foreign-key :patent-records/entityId))
 
-  (relation :patent-public-records/applicationCites
-    (:from :patent-public-records/PatentApplication)
-    (:to :patent-public-records/CitationRecord)
-    (:foreign-key :patent-public-records/entityId))
+  (relation :patent-records/applicationCitesApplication
+    (:from :patent-records/PatentApplication)
+    (:to :patent-records/CitationRecord)
+    (:foreign-key :patent-records/entityId))
 
-  (relation :patent-public-records/applicationYieldsExpiryCandidate
-    (:from :patent-public-records/PatentApplication)
-    (:to :patent-public-records/ExpiryCandidate)
-    (:foreign-key :patent-public-records/entityId))
+  (relation :patent-records/applicationFlaggedForExpiry
+    (:from :patent-records/PatentApplication)
+    (:to :patent-records/ExpiryCandidate)
+    (:foreign-key :patent-records/entityId))
 
-  (action :patent-public-records/register-patent-application
-    (:target :patent-public-records/PatentApplication)
+  (cross-relation :patent-records/patentRecordsToRepositoryAnchor
+    (:from :patent-records/PatentApplication)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :patent-records/repositoryAnchorId))
+
+  (cross-relation :patent-records/patentRecordsToCanonicalParent
+    (:from :patent-records/PatentApplication)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :patent-records/canonicalTargetId))
+
+  (action :patent-records/register-patent-application
+    (:target :patent-records/PatentApplication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number."))
+    (:meaning "Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key."))
 
-  (action :patent-public-records/link-applicant-to-application
-    (:target :patent-public-records/PatentApplication)
+  (action :patent-records/link-applicant-to-application
+    (:target :patent-records/PatentApplication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Associate an applicant entity with an existing patent application record."))
+    (:meaning "Establish a link between an applicant entity and a patent application record."))
 
-  (action :patent-public-records/assign-classification
-    (:target :patent-public-records/Classification)
+  (action :patent-records/record-citation
+    (:target :patent-records/CitationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Attach an IPC or CPC classification code to a patent application."))
+    (:meaning "Record a directed citation relationship between two patent applications."))
 
-  (action :patent-public-records/record-citation
-    (:target :patent-public-records/CitationRecord)
+  (action :patent-records/assign-classification
+    (:target :patent-records/Classification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a citation record linking a patent application to a referenced prior art document."))
+    (:meaning "Assign an IPC or CPC classification code to a patent application."))
 
-  (action :patent-public-records/generate-expiry-candidate
-    (:target :patent-public-records/ExpiryCandidate)
+  (action :patent-records/generate-expiry-candidate
+    (:target :patent-records/ExpiryCandidate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Produce an expiry candidate record for a pharmaceutical patent application using filedAt + 20 years as a review heuristic."))
+    (:meaning "Generate an expiry candidate record using the filed_at + 20 years heuristic for review purposes."))
 
-  (action :patent-public-records/flag-expiry-candidate
-    (:target :patent-public-records/ExpiryCandidate)
+  (action :patent-records/flag-expiry-candidate
+    (:target :patent-records/ExpiryCandidate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark an expiry candidate for priority downstream regulatory review."))
+    (:meaning "Update the review status of an expiry candidate record."))
 
 )

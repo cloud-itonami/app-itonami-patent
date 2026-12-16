@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-patent under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objPatentApplication = defineObject({
   apiName: "PatentApplication",
   displayName: "Patent Application",
   pluralDisplayName: "Patent Applications",
-  description: "A patent application record keyed by jurisdiction and application number, representing publicly disclosed filing information.",
+  description: "A public patent application record keyed by jurisdiction and application number, representing the core artifact of the patent records domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,17 @@ export const objPatentApplication = defineObject({
     entityId: str(),
     jurisdiction: str(),
     appNumber: str(),
-    sourceOffice: str(),
+    title: str(),
     filedAt: ts(),
-    publicationDate: ts(),
-    registrationDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publishedAt: ts(),
+    sourceOffice: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,19 +156,22 @@ export const objApplicant = defineObject({
   apiName: "Applicant",
   displayName: "Applicant",
   pluralDisplayName: "Applicants",
-  description: "An entity or individual that filed or is associated with a patent application.",
+  description: "An entity (individual or organization) that has filed or is associated with one or more patent applications.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     name: str(),
-    applicantType: str(),
+    entityType: str(),
     countryCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +181,7 @@ export const objInventor = defineObject({
   apiName: "Inventor",
   displayName: "Inventor",
   pluralDisplayName: "Inventors",
-  description: "An individual credited as an inventor on a patent application.",
+  description: "An individual credited as an inventor on one or more patent applications.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,10 +190,13 @@ export const objInventor = defineObject({
     givenName: str(),
     familyName: str(),
     countryCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,13 +212,16 @@ export const objClassification = defineObject({
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    classificationCode: str(),
-    classificationSystem: str(),
-    isMainClassification: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    scheme: str(),
+    code: str(),
+    version: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -175,20 +231,23 @@ export const objCitationRecord = defineObject({
   apiName: "CitationRecord",
   displayName: "Citation Record",
   pluralDisplayName: "Citation Records",
-  description: "A citation relationship linking one patent application to a referenced prior art document.",
+  description: "A directed citation relationship between two patent applications, recording prior-art or forward-citation links.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    citingAppNumber: str(),
     citedAppNumber: str(),
-    citedJurisdiction: str(),
-    citationDate: ts(),
     citationType: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    recordedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -198,64 +257,68 @@ export const objExpiryCandidate = defineObject({
   apiName: "ExpiryCandidate",
   displayName: "Expiry Candidate",
   pluralDisplayName: "Expiry Candidates",
-  description: "A candidate record identifying pharmaceutical patents approaching or past their term, generated for downstream regulatory review.",
+  description: "A candidate patent application flagged for expiry review, generated by the worker pipeline as a review aid rather than a legal determination.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    appNumber: str(),
     estimatedExpiryDate: ts(),
     reviewStatus: str(),
-    isFlagged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPharmaceutical: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkApplicationHasApplicant = defineLink({
-  apiName: "applicationHasApplicant",
+export const linkApplicantFiledApplication = defineLink({
+  apiName: "applicantFiledApplication",
   one: {
-    object: objPatentApplication,
+    object: objApplicant,
     metadata: {
-      apiName: "applicants",
-      displayName: "applicants",
-      pluralDisplayName: "applicants",
+      apiName: "filedApplications",
+      displayName: "filedApplications",
+      pluralDisplayName: "filedApplications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objApplicant,
+    object: objPatentApplication,
     metadata: {
-      apiName: "applications",
-      displayName: "applications",
-      pluralDisplayName: "applications",
+      apiName: "filingApplicant",
+      displayName: "filingApplicant",
+      pluralDisplayName: "filingApplicant",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApplicationHasInventor = defineLink({
-  apiName: "applicationHasInventor",
+export const linkInventorOnApplication = defineLink({
+  apiName: "inventorOnApplication",
   one: {
-    object: objPatentApplication,
+    object: objInventor,
     metadata: {
-      apiName: "inventors",
-      displayName: "inventors",
-      pluralDisplayName: "inventors",
+      apiName: "inventorApplications",
+      displayName: "inventorApplications",
+      pluralDisplayName: "inventorApplications",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objInventor,
+    object: objPatentApplication,
     metadata: {
-      apiName: "applications",
-      displayName: "applications",
-      pluralDisplayName: "applications",
+      apiName: "inventorApplication",
+      displayName: "inventorApplication",
+      pluralDisplayName: "inventorApplication",
       visibility: "NORMAL",
     },
   },
@@ -276,40 +339,40 @@ export const linkApplicationHasClassification = defineLink({
   toMany: {
     object: objClassification,
     metadata: {
-      apiName: "applications",
-      displayName: "applications",
-      pluralDisplayName: "applications",
+      apiName: "classifiedApplication",
+      displayName: "classifiedApplication",
+      pluralDisplayName: "classifiedApplication",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApplicationCites = defineLink({
-  apiName: "applicationCites",
+export const linkApplicationCitesApplication = defineLink({
+  apiName: "applicationCitesApplication",
   one: {
     object: objPatentApplication,
     metadata: {
-      apiName: "citations",
-      displayName: "citations",
-      pluralDisplayName: "citations",
+      apiName: "citationRecords",
+      displayName: "citationRecords",
+      pluralDisplayName: "citationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCitationRecord,
     metadata: {
-      apiName: "citingApplication",
-      displayName: "citingApplication",
-      pluralDisplayName: "citingApplication",
+      apiName: "citedByApplication",
+      displayName: "citedByApplication",
+      pluralDisplayName: "citedByApplication",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkApplicationYieldsExpiryCandidate = defineLink({
-  apiName: "applicationYieldsExpiryCandidate",
+export const linkApplicationFlaggedForExpiry = defineLink({
+  apiName: "applicationFlaggedForExpiry",
   one: {
     object: objPatentApplication,
     metadata: {
@@ -322,26 +385,72 @@ export const linkApplicationYieldsExpiryCandidate = defineLink({
   toMany: {
     object: objExpiryCandidate,
     metadata: {
-      apiName: "sourceApplication",
-      displayName: "sourceApplication",
-      pluralDisplayName: "sourceApplication",
+      apiName: "flaggedApplication",
+      displayName: "flaggedApplication",
+      pluralDisplayName: "flaggedApplication",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "patentRecordsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "patentRecordsGovernedRecords",
+      displayName: "patentRecordsGovernedRecords",
+      pluralDisplayName: "patentRecordsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPatentApplication,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "patentRecordsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "patentRecordsDomainItems",
+      displayName: "patentRecordsDomainItems",
+      pluralDisplayName: "patentRecordsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPatentApplication,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterPatentApplication = defineCreateObjectAction({
   objectType: objPatentApplication,
   apiName: "register-patent-application",
   displayName: "Register Patent Application",
-  description: "Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.",
+  description: "Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jurisdiction: reqStr(),
     appNumber: reqStr(),
-    sourceOffice: reqStr(),
+    title: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -354,32 +463,13 @@ export const actionLinkApplicantToApplication = defineCreateObjectAction({
   objectType: objPatentApplication,
   apiName: "link-applicant-to-application",
   displayName: "Link Applicant to Application",
-  description: "Associate an applicant entity with an existing patent application record.",
+  description: "Establish a link between an applicant entity and a patent application record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jurisdiction: reqStr(),
     appNumber: reqStr(),
-    sourceOffice: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAssignClassification = defineCreateObjectAction({
-  objectType: objClassification,
-  apiName: "assign-classification",
-  displayName: "Assign Classification",
-  description: "Attach an IPC or CPC classification code to a patent application.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    classificationCode: reqStr(),
-    classificationSystem: reqStr(),
-    isMainClassification: reqBool(),
+    title: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -392,13 +482,32 @@ export const actionRecordCitation = defineCreateObjectAction({
   objectType: objCitationRecord,
   apiName: "record-citation",
   displayName: "Record Citation",
-  description: "Create a citation record linking a patent application to a referenced prior art document.",
+  description: "Record a directed citation relationship between two patent applications.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    citingAppNumber: reqStr(),
     citedAppNumber: reqStr(),
-    citedJurisdiction: reqStr(),
-    citationDate: reqTs(),
+    citationType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAssignClassification = defineCreateObjectAction({
+  objectType: objClassification,
+  apiName: "assign-classification",
+  displayName: "Assign Classification",
+  description: "Assign an IPC or CPC classification code to a patent application.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    scheme: reqStr(),
+    code: reqStr(),
+    version: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -411,13 +520,13 @@ export const actionGenerateExpiryCandidate = defineCreateObjectAction({
   objectType: objExpiryCandidate,
   apiName: "generate-expiry-candidate",
   displayName: "Generate Expiry Candidate",
-  description: "Produce an expiry candidate record for a pharmaceutical patent application using filedAt + 20 years as a review heuristic.",
+  description: "Generate an expiry candidate record using the filed_at + 20 years heuristic for review purposes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    appNumber: reqStr(),
     estimatedExpiryDate: reqTs(),
     reviewStatus: reqStr(),
-    isFlagged: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -430,13 +539,13 @@ export const actionFlagExpiryCandidate = defineCreateObjectAction({
   objectType: objExpiryCandidate,
   apiName: "flag-expiry-candidate",
   displayName: "Flag Expiry Candidate",
-  description: "Mark an expiry candidate for priority downstream regulatory review.",
+  description: "Update the review status of an expiry candidate record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    appNumber: reqStr(),
     estimatedExpiryDate: reqTs(),
     reviewStatus: reqStr(),
-    isFlagged: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

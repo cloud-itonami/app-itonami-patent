@@ -17,34 +17,37 @@ import type {
 
 export namespace Classification {
   export type PropertyKeys =
-    | 'classificationCode'
-    | 'classificationSystem'
+    | 'canonicalTargetId'
+    | 'code'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMainClassification'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheme'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'version';
 
   export interface Links {
-    readonly applications: $SingleLinkAccessor<PatentApplication>;
+    readonly classifiedApplication: $SingleLinkAccessor<PatentApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationSystem'
+     *   display name: 'Code'
      */
-    readonly classificationSystem: $PropType['string'] | undefined;
+    readonly code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +81,21 @@ export namespace Classification {
     /**
      *   property status: active
      *
-     *   display name: 'IsMainClassification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMainClassification: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Scheme'
+     */
+    readonly scheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,6 +108,12 @@ export namespace Classification {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Version'
+     */
+    readonly version: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,13 +153,13 @@ export interface Classification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applications: $ObjectMetadata.Link<PatentApplication, false>;
+      classifiedApplication: $ObjectMetadata.Link<PatentApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +168,15 @@ export interface Classification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationCode'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationSystem'
+       *   display name: 'Code'
        */
-      classificationSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +210,21 @@ export interface Classification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMainClassification'
+       *   display name: 'OntologyVerificationState'
        */
-      isMainClassification: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Scheme'
+       */
+      scheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +237,12 @@ export interface Classification extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Version'
+       */
+      version: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.Classification';
     status: 'ACTIVE';
