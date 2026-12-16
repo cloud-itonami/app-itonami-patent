@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-classification": {
       "apiName": "assign-classification",
-      "description": "Attach an IPC or CPC classification code to a patent application.",
+      "description": "Assign an IPC or CPC classification code to a patent application.",
       "displayName": "Assign Classification",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "classificationCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassificationCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "classificationSystem": {
+        "code": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassificationSystem",
+          "displayName": "Code",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +118,30 @@
             }
           }
         },
-        "isMainClassification": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsMainClassification",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheme": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Scheme",
           "required": true,
           "typeClasses": []
         },
@@ -144,6 +162,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.assign-classification",
@@ -151,7 +178,7 @@
     },
     "flag-expiry-candidate": {
       "apiName": "flag-expiry-candidate",
-      "description": "Mark an expiry candidate for priority downstream regulatory review.",
+      "description": "Update the review status of an expiry candidate record.",
       "displayName": "Flag Expiry Candidate",
       "operations": [
         {
@@ -160,6 +187,24 @@
         }
       ],
       "parameters": {
+        "appNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AppNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -258,13 +303,31 @@
             }
           }
         },
-        "isFlagged": {
+        "isPharmaceutical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFlagged",
-          "required": true,
+          "displayName": "IsPharmaceutical",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewStatus": {
@@ -300,7 +363,7 @@
     },
     "generate-expiry-candidate": {
       "apiName": "generate-expiry-candidate",
-      "description": "Produce an expiry candidate record for a pharmaceutical patent application using filedAt + 20 years as a review heuristic.",
+      "description": "Generate an expiry candidate record using the filed_at + 20 years heuristic for review purposes.",
       "displayName": "Generate Expiry Candidate",
       "operations": [
         {
@@ -309,6 +372,24 @@
         }
       ],
       "parameters": {
+        "appNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AppNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,13 +488,31 @@
             }
           }
         },
-        "isFlagged": {
+        "isPharmaceutical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFlagged",
-          "required": true,
+          "displayName": "IsPharmaceutical",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewStatus": {
@@ -449,7 +548,7 @@
     },
     "link-applicant-to-application": {
       "apiName": "link-applicant-to-application",
-      "description": "Associate an applicant entity with an existing patent application record.",
+      "description": "Establish a link between an applicant entity and a patent application record.",
       "displayName": "Link Applicant to Application",
       "operations": [
         {
@@ -465,6 +564,15 @@
           "description": "",
           "displayName": "AppNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -574,21 +682,30 @@
           "required": true,
           "typeClasses": []
         },
-        "publicationDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublicationDate",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "registrationDate": {
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegistrationDate",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -598,6 +715,15 @@
           },
           "description": "",
           "displayName": "SourceOffice",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         },
@@ -625,7 +751,7 @@
     },
     "record-citation": {
       "apiName": "record-citation",
-      "description": "Create a citation record linking a patent application to a referenced prior art document.",
+      "description": "Record a directed citation relationship between two patent applications.",
       "displayName": "Record Citation",
       "operations": [
         {
@@ -634,13 +760,13 @@
         }
       ],
       "parameters": {
-        "citationDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CitationDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "citationType": {
@@ -649,7 +775,7 @@
           },
           "description": "",
           "displayName": "CitationType",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "citedAppNumber": {
@@ -661,12 +787,12 @@
           "required": true,
           "typeClasses": []
         },
-        "citedJurisdiction": {
+        "citingAppNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CitedJurisdiction",
+          "displayName": "CitingAppNumber",
           "required": true,
           "typeClasses": []
         },
@@ -759,6 +885,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -783,7 +936,7 @@
     },
     "register-patent-application": {
       "apiName": "register-patent-application",
-      "description": "Create or upsert a patent application record from validated source data, keyed by jurisdiction and application number.",
+      "description": "Create a new patent application record from ingested public patent office data, validating the jurisdiction-appNumber composite key.",
       "displayName": "Register Patent Application",
       "operations": [
         {
@@ -799,6 +952,15 @@
           "description": "",
           "displayName": "AppNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -908,21 +1070,30 @@
           "required": true,
           "typeClasses": []
         },
-        "publicationDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublicationDate",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "registrationDate": {
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegistrationDate",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -932,6 +1103,15 @@
           },
           "description": "",
           "displayName": "SourceOffice",
+          "required": false,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
           "required": true,
           "typeClasses": []
         },
@@ -960,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-patent under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Applicant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1079,11 +1251,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "applications",
-          "cardinality": "ONE",
-          "displayName": "applications",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatentApplication.application-has-applicant.Applicant",
+          "apiName": "filedApplications",
+          "cardinality": "MANY",
+          "displayName": "filedApplications",
+          "linkTypeRid": "ri.Applicant.applicant-filed-application.PatentApplication",
           "objectTypeApiName": "PatentApplication",
           "status": "ACTIVE"
         }
@@ -1092,7 +1263,7 @@
         "aliases": [],
         "apiName": "Applicant",
         "datasources": [],
-        "description": "An entity or individual that filed or is associated with a patent application.",
+        "description": "An entity (individual or organization) that has filed or is associated with one or more patent applications.",
         "displayName": "Applicant",
         "icon": {
           "color": "#2D72D2",
@@ -1102,12 +1273,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "applicantType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApplicantType",
-            "rid": "ri.Applicant.applicantType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Applicant.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1162,6 +1333,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityType",
+            "rid": "ri.Applicant.entityType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1192,6 +1375,30 @@
             },
             "displayName": "Name",
             "rid": "ri.Applicant.name",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Applicant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Applicant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1232,7 +1439,7 @@
     "CitationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1241,11 +1448,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "citingApplication",
+          "apiName": "citedByApplication",
           "cardinality": "ONE",
-          "displayName": "citingApplication",
+          "displayName": "citedByApplication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatentApplication.application-cites.CitationRecord",
+          "linkTypeRid": "ri.PatentApplication.application-cites-application.CitationRecord",
           "objectTypeApiName": "PatentApplication",
           "status": "ACTIVE"
         }
@@ -1254,7 +1461,7 @@
         "aliases": [],
         "apiName": "CitationRecord",
         "datasources": [],
-        "description": "A citation relationship linking one patent application to a referenced prior art document.",
+        "description": "A directed citation relationship between two patent applications, recording prior-art or forward-citation links.",
         "displayName": "Citation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1264,12 +1471,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "citationDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CitationDate",
-            "rid": "ri.CitationRecord.citationDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CitationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1300,12 +1507,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "citedJurisdiction": {
+          "citingAppNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CitedJurisdiction",
-            "rid": "ri.CitationRecord.citedJurisdiction",
+            "displayName": "CitingAppNumber",
+            "rid": "ri.CitationRecord.citingAppNumber",
             "status": {
               "type": "active"
             },
@@ -1372,6 +1579,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CitationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.CitationRecord.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CitationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1406,7 +1649,7 @@
     "Classification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1415,9 +1658,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "applications",
+          "apiName": "classifiedApplication",
           "cardinality": "ONE",
-          "displayName": "applications",
+          "displayName": "classifiedApplication",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.PatentApplication.application-has-classification.Classification",
           "objectTypeApiName": "PatentApplication",
@@ -1438,24 +1681,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "classificationCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassificationCode",
-            "rid": "ri.Classification.classificationCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Classification.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "classificationSystem": {
+          "code": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassificationSystem",
-            "rid": "ri.Classification.classificationSystem",
+            "displayName": "Code",
+            "rid": "ri.Classification.code",
             "status": {
               "type": "active"
             },
@@ -1522,12 +1765,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMainClassification": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsMainClassification",
-            "rid": "ri.Classification.isMainClassification",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Classification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Classification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Scheme",
+            "rid": "ri.Classification.scheme",
             "status": {
               "type": "active"
             },
@@ -1557,6 +1824,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Version",
+            "rid": "ri.Classification.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Classification",
@@ -1568,7 +1847,7 @@
     "ExpiryCandidate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1577,11 +1856,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceApplication",
+          "apiName": "flaggedApplication",
           "cardinality": "ONE",
-          "displayName": "sourceApplication",
+          "displayName": "flaggedApplication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatentApplication.application-yields-expiry-candidate.ExpiryCandidate",
+          "linkTypeRid": "ri.PatentApplication.application-flagged-for-expiry.ExpiryCandidate",
           "objectTypeApiName": "PatentApplication",
           "status": "ACTIVE"
         }
@@ -1590,7 +1869,7 @@
         "aliases": [],
         "apiName": "ExpiryCandidate",
         "datasources": [],
-        "description": "A candidate record identifying pharmaceutical patents approaching or past their term, generated for downstream regulatory review.",
+        "description": "A candidate patent application flagged for expiry review, generated by the worker pipeline as a review aid rather than a legal determination.",
         "displayName": "Expiry Candidate",
         "icon": {
           "color": "#2D72D2",
@@ -1600,6 +1879,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "appNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AppNumber",
+            "rid": "ri.ExpiryCandidate.appNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExpiryCandidate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1672,12 +1975,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFlagged": {
+          "isPharmaceutical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFlagged",
-            "rid": "ri.ExpiryCandidate.isFlagged",
+            "displayName": "IsPharmaceutical",
+            "rid": "ri.ExpiryCandidate.isPharmaceutical",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExpiryCandidate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExpiryCandidate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1730,7 +2057,7 @@
     "Inventor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1739,11 +2066,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "applications",
-          "cardinality": "ONE",
-          "displayName": "applications",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatentApplication.application-has-inventor.Inventor",
+          "apiName": "inventorApplications",
+          "cardinality": "MANY",
+          "displayName": "inventorApplications",
+          "linkTypeRid": "ri.Inventor.inventor-on-application.PatentApplication",
           "objectTypeApiName": "PatentApplication",
           "status": "ACTIVE"
         }
@@ -1752,7 +2078,7 @@
         "aliases": [],
         "apiName": "Inventor",
         "datasources": [],
-        "description": "An individual credited as an inventor on a patent application.",
+        "description": "An individual credited as an inventor on one or more patent applications.",
         "displayName": "Inventor",
         "icon": {
           "color": "#2D72D2",
@@ -1762,6 +2088,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Inventor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "countryCode": {
             "dataType": {
               "type": "string"
@@ -1858,6 +2196,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Inventor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Inventor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1892,7 +2254,7 @@
     "PatentApplication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1901,18 +2263,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "applicants",
-          "cardinality": "MANY",
-          "displayName": "applicants",
-          "linkTypeRid": "ri.PatentApplication.application-has-applicant.Applicant",
+          "apiName": "filingApplicant",
+          "cardinality": "ONE",
+          "displayName": "filingApplicant",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Applicant.applicant-filed-application.PatentApplication",
           "objectTypeApiName": "Applicant",
           "status": "ACTIVE"
         },
         {
-          "apiName": "inventors",
-          "cardinality": "MANY",
-          "displayName": "inventors",
-          "linkTypeRid": "ri.PatentApplication.application-has-inventor.Inventor",
+          "apiName": "inventorApplication",
+          "cardinality": "ONE",
+          "displayName": "inventorApplication",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Inventor.inventor-on-application.PatentApplication",
           "objectTypeApiName": "Inventor",
           "status": "ACTIVE"
         },
@@ -1925,10 +2289,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "citations",
+          "apiName": "citationRecords",
           "cardinality": "MANY",
-          "displayName": "citations",
-          "linkTypeRid": "ri.PatentApplication.application-cites.CitationRecord",
+          "displayName": "citationRecords",
+          "linkTypeRid": "ri.PatentApplication.application-cites-application.CitationRecord",
           "objectTypeApiName": "CitationRecord",
           "status": "ACTIVE"
         },
@@ -1936,8 +2300,26 @@
           "apiName": "expiryCandidates",
           "cardinality": "MANY",
           "displayName": "expiryCandidates",
-          "linkTypeRid": "ri.PatentApplication.application-yields-expiry-candidate.ExpiryCandidate",
+          "linkTypeRid": "ri.PatentApplication.application-flagged-for-expiry.ExpiryCandidate",
           "objectTypeApiName": "ExpiryCandidate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.patent-records-to-repository-anchor.PatentApplication",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.patent-records-to-canonical-parent.PatentApplication",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1945,7 +2327,7 @@
         "aliases": [],
         "apiName": "PatentApplication",
         "datasources": [],
-        "description": "A patent application record keyed by jurisdiction and application number, representing publicly disclosed filing information.",
+        "description": "A public patent application record keyed by jurisdiction and application number, representing the core artifact of the patent records domain.",
         "displayName": "Patent Application",
         "icon": {
           "color": "#2D72D2",
@@ -1961,6 +2343,18 @@
             },
             "displayName": "AppNumber",
             "rid": "ri.PatentApplication.appNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatentApplication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2051,24 +2445,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublicationDate",
-            "rid": "ri.PatentApplication.publicationDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatentApplication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "publishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.PatentApplication.registrationDate",
+            "displayName": "PublishedAt",
+            "rid": "ri.PatentApplication.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatentApplication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2081,6 +2487,18 @@
             },
             "displayName": "SourceOffice",
             "rid": "ri.PatentApplication.sourceOffice",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "title": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Title",
+            "rid": "ri.PatentApplication.title",
             "status": {
               "type": "active"
             },
@@ -2117,54 +2535,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "patentRecordsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "patentRecordsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.patent-records-to-repository-anchor.PatentApplication",
+          "objectTypeApiName": "PatentApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "patentRecordsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "patentRecordsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.patent-records-to-canonical-parent.PatentApplication",
+          "objectTypeApiName": "PatentApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiPatent",
-    "description": "Ontology for recording and querying publicly disclosed patent application, publication, and registration records with applicant, inventor, classification, and citation relationships.",
-    "displayName": "Patent Public Records Ontology",
+    "description": "Ontology for recording, linking, and tracking public patent application records across jurisdictions with applicant, inventor, classification, and citation relationships.",
+    "displayName": "Patent Records Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-patent-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

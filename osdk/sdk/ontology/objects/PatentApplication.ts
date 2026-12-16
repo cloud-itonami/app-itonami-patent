@@ -6,6 +6,8 @@ import type { Inventor } from './Inventor.js';
 import type { Classification } from './Classification.js';
 import type { CitationRecord } from './CitationRecord.js';
 import type { ExpiryCandidate } from './ExpiryCandidate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -22,6 +24,7 @@ import type {
 export namespace PatentApplication {
   export type PropertyKeys =
     | 'appNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -29,18 +32,22 @@ export namespace PatentApplication {
     | 'filedAt'
     | 'governanceStatus'
     | 'jurisdiction'
-    | 'publicationDate'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'sourceOffice'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicants: Applicant.ObjectSet;
-    readonly citations: CitationRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly citationRecords: CitationRecord.ObjectSet;
     readonly classifications: Classification.ObjectSet;
     readonly expiryCandidates: ExpiryCandidate.ObjectSet;
-    readonly inventors: Inventor.ObjectSet;
+    readonly filingApplicant: $SingleLinkAccessor<Applicant>;
+    readonly inventorApplication: $SingleLinkAccessor<Inventor>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -50,6 +57,12 @@ export namespace PatentApplication {
      *   display name: 'AppNumber'
      */
     readonly appNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,21 +108,33 @@ export namespace PatentApplication {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'PublishedAt'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SourceOffice'
      */
     readonly sourceOffice: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +177,7 @@ export interface PatentApplication extends $ObjectTypeDefinition {
     strictProps: PatentApplication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatentApplication';
-    description: 'A patent application record keyed by jurisdiction and application number, representing publicly disclosed filing information.';
+    description: 'A public patent application record keyed by jurisdiction and application number, representing the core artifact of the patent records domain.';
     displayName: 'Patent Application';
     icon: {
       type: 'blueprint';
@@ -161,17 +186,19 @@ export interface PatentApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicants: $ObjectMetadata.Link<Applicant, true>;
-      citations: $ObjectMetadata.Link<CitationRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      citationRecords: $ObjectMetadata.Link<CitationRecord, true>;
       classifications: $ObjectMetadata.Link<Classification, true>;
       expiryCandidates: $ObjectMetadata.Link<ExpiryCandidate, true>;
-      inventors: $ObjectMetadata.Link<Inventor, true>;
+      filingApplicant: $ObjectMetadata.Link<Applicant, false>;
+      inventorApplication: $ObjectMetadata.Link<Inventor, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -183,6 +210,12 @@ export interface PatentApplication extends $ObjectTypeDefinition {
        *   display name: 'AppNumber'
        */
       appNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,21 +261,33 @@ export interface PatentApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'PublishedAt'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SourceOffice'
        */
       sourceOffice: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

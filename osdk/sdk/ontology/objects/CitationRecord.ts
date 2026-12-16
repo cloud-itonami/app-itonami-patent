@@ -17,29 +17,32 @@ import type {
 
 export namespace CitationRecord {
   export type PropertyKeys =
-    | 'citationDate'
+    | 'canonicalTargetId'
     | 'citationType'
     | 'citedAppNumber'
-    | 'citedJurisdiction'
+    | 'citingAppNumber'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citingApplication: $SingleLinkAccessor<PatentApplication>;
+    readonly citedByApplication: $SingleLinkAccessor<PatentApplication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CitationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly citationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +58,9 @@ export namespace CitationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CitedJurisdiction'
+     *   display name: 'CitingAppNumber'
      */
-    readonly citedJurisdiction: $PropType['string'] | undefined;
+    readonly citingAppNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +91,24 @@ export namespace CitationRecord {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CitationRecord extends $ObjectTypeDefinition {
     strictProps: CitationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CitationRecord';
-    description: 'A citation relationship linking one patent application to a referenced prior art document.';
+    description: 'A directed citation relationship between two patent applications, recording prior-art or forward-citation links.';
     displayName: 'Citation Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CitationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citingApplication: $ObjectMetadata.Link<PatentApplication, false>;
+      citedByApplication: $ObjectMetadata.Link<PatentApplication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface CitationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CitationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      citationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +193,9 @@ export interface CitationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CitedJurisdiction'
+       *   display name: 'CitingAppNumber'
        */
-      citedJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      citingAppNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +226,24 @@ export interface CitationRecord extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
